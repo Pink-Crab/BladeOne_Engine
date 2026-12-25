@@ -10,14 +10,14 @@ When creating an instance of Perique, the BladeOne module can be defined and als
 
 // Bootstrap for Perique follows as normal..
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, function( BladeOne $blade ) {
       // Module config.
       $blade->mode( BladeOne::MODE_DEBUG );
 
       // BladeOne_Engine config.
       $blade->config( 
-        fn( BladeOne_Engine $engine => $engine->directive('test', fn($e) =>'test') 
+        fn( BladeOne_Engine $engine ) => $engine->directive('test', fn($e) =>'test') 
       );
 
       // Ensure you return the instance.

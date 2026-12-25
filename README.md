@@ -9,14 +9,13 @@ A BladeOne Engine for the PinkCrab Renderable Interface.
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/BladeOne_Engine?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/BladeOne_Engine)
 
-[![WP6.6 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_6.yaml)
-[![WP6.7 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_7.yaml)
-[![WP6.8 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_8.yaml)
-[![WP6.9 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml)
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/BladeOne_Engine/branch/master/graph/badge.svg?token=jYyPg3FOSN)](https://codecov.io/gh/Pink-Crab/BladeOne_Engine)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/BladeOne_Engine/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/BladeOne_Engine/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/9d4a3c4c0a3e97b8dc34/maintainability)](https://codeclimate.com/github/Pink-Crab/BladeOne_Engine/maintainability)
 
 
 > Supports and tested with the PinkCrab Perique Framework versions 2.1.*
@@ -36,7 +35,7 @@ Out of the box, you can just include the BladeOne module when you are booting Pe
 ```php
 // Bootstrap for Perique follows as normal.. 
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class)
    // Rest of setup
    ->boot();
@@ -96,7 +95,7 @@ As with all other modules, BladeOne can be configured by passing a `\Closure` as
 ```php
 // Bootstrap for Perique follows as normal..
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, function( BladeOne $blade ) {
       // Module config.
       $blade
@@ -132,7 +131,7 @@ $app = ( new App_Factory('path/to/project/root') )
 
 ```php
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, fn( BladeOne $blade ) => $blade
       ->template_path('path/to/custom/views')
       ->compiled_path('path/to/custom/cache')
@@ -159,7 +158,7 @@ class BladeOneConfig {
 }
 
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, new BladeOneConfig() )
    ->boot();
 ```
@@ -269,7 +268,7 @@ add_action( PinkCrab_BladeOne::SETUP_CONFIG, function( PinkCrab_BladeOne $engine
 
 ## Requires ##
 * [PinkCrab Perique Framework V2.1 and above.](https://github.com/Pink-Crab/Perqiue-Framework)
-* PHP8.0+
+* PHP8.2+
 
 ## License ##
 
@@ -281,6 +280,7 @@ http://www.opensource.org/licenses/mit-license.html
 * For support of all versions before Perique V2, please use the [BladeOne_Provider](https://github.com/Pink-Crab/Perique-BladeOne-Provider)
 
 ## Change Log ##
+* 2.1.2 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 2.1.1 - Updated dev dependencies.
 * 2.1.0 - Updated to support Perique V2.1.x
 -- Please note version number jumped to match rest of Perique Framework --
